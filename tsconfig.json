@@ -1,0 +1,15 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@env": ["./src/types/env.d.ts"]
+    },
+    "typeRoots": ["node_modules/@types", "src/types"],
+    "jsx": "react-native" 
+  },
+  "include": [
+    "src/**/*",
+    "src/types/**/*"
+  ]
+}
