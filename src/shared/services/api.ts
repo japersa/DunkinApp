@@ -38,16 +38,16 @@ class ApiService {
 
   private setupInterceptors(): void {
     this.axiosInstance.interceptors.request.use(
-      async (config) => {
+      async (requestConfig) => {
         const token = await this.getAccessToken();
         if (token) {
-          if (config.headers && typeof (config.headers as any).set === 'function') {
-            config.headers.set('Authorization', `Bearer ${token}`);
+          if (requestConfig.headers && typeof (requestConfig.headers as any).set === 'function') {
+            requestConfig.headers.set('Authorization', `Bearer ${token}`);
           } else {
-            (config.headers as Record<string, string>)['Authorization'] = `Bearer ${token}`;
+            (requestConfig.headers as Record<string, string>).Authorization = `Bearer ${token}`;
           }
         }
-        return config;
+        return requestConfig;
       },
       (error) => Promise.reject(error)
     );
@@ -152,12 +152,12 @@ class ApiService {
     await this.clearTokens();
   }
 
-  async get<T>(endpoint: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+  async get<T>(endpoint: string, reqConfig?: ApiRequestConfig): Promise<ApiResponse<T>> {
     try {
       log.debug(`API GET request to: ${endpoint}`);
       const response = await this.axiosInstance.get<T>(
         endpoint,
-        this.transformConfig(config)
+        this.transformConfig(reqConfig)
       );
       log.debug(`API GET response from ${endpoint}:`, response.status);
       return this.transformResponse<T>(response);
@@ -167,12 +167,12 @@ class ApiService {
     }
   }
 
-  async post<T>(endpoint: string, data?: any, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+  async post<T>(endpoint: string, data?: any, reqConfig?: ApiRequestConfig): Promise<ApiResponse<T>> {
     try {
       const response = await this.axiosInstance.post<T>(
         endpoint,
         data,
-        this.transformConfig(config)
+        this.transformConfig(reqConfig)
       );
       return this.transformResponse<T>(response);
     } catch (error) {
@@ -180,12 +180,12 @@ class ApiService {
     }
   }
 
-  async put<T>(endpoint: string, data?: any, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+  async put<T>(endpoint: string, data?: any, reqConfig?: ApiRequestConfig): Promise<ApiResponse<T>> {
     try {
       const response = await this.axiosInstance.put<T>(
         endpoint,
         data,
-        this.transformConfig(config)
+        this.transformConfig(reqConfig)
       );
       return this.transformResponse<T>(response);
     } catch (error) {
@@ -193,12 +193,12 @@ class ApiService {
     }
   }
 
-  async patch<T>(endpoint: string, data?: any, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+  async patch<T>(endpoint: string, data?: any, reqConfig?: ApiRequestConfig): Promise<ApiResponse<T>> {
     try {
       const response = await this.axiosInstance.patch<T>(
         endpoint,
         data,
-        this.transformConfig(config)
+        this.transformConfig(reqConfig)
       );
       return this.transformResponse<T>(response);
     } catch (error) {
@@ -206,11 +206,11 @@ class ApiService {
     }
   }
 
-  async delete<T>(endpoint: string, config?: ApiRequestConfig): Promise<ApiResponse<T>> {
+  async delete<T>(endpoint: string, reqConfig?: ApiRequestConfig): Promise<ApiResponse<T>> {
     try {
       const response = await this.axiosInstance.delete<T>(
         endpoint,
-        this.transformConfig(config)
+        this.transformConfig(reqConfig)
       );
       return this.transformResponse<T>(response);
     } catch (error) {
@@ -221,13 +221,13 @@ class ApiService {
   async getWithRetry<T>(
     endpoint: string,
     maxAttempts: number = 3,
-    config?: ApiRequestConfig
+    reqConfig?: ApiRequestConfig
   ): Promise<ApiResponse<T>> {
     let lastError: any;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
-        return await this.get<T>(endpoint, config);
+        return await this.get<T>(endpoint, reqConfig);
       } catch (error) {
         lastError = error;
         if (attempt === maxAttempts) throw error;
@@ -266,10 +266,10 @@ class ApiService {
     };
   }
 
-  private transformConfig(config?: ApiRequestConfig): AxiosRequestConfig {
+  private transformConfig(reqConfig?: ApiRequestConfig): AxiosRequestConfig {
     return {
-      headers: config?.headers,
-      timeout: config?.timeout,
+      headers: reqConfig?.headers,
+      timeout: reqConfig?.timeout,
     };
   }
 

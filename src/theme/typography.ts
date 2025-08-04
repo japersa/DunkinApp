@@ -7,6 +7,7 @@ export const fontFamily = {
 };
 
 export const fontSize = {
+  none: 0,
   xs: 12,
   sm: 14,
   base: 16,

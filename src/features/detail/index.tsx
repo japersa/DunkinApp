@@ -32,7 +32,7 @@ const DetailScreen: React.FC = () => {
     return () => {
       dispatch(clearDetail());
     };
-  }, [dispatch, route.params.id]);
+  }, [dispatch, route.params, route.params.id]);
 
   const handleBookmarkPress = () => {
     dispatch(toggleBookmark());

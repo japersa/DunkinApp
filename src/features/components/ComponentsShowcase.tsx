@@ -515,7 +515,7 @@ export const ComponentsShowcase: React.FC = () => {
 
       <View style={styles.section}>
         <Text style={styles.subsectionTitle}>Border Radius</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        <View style={[styles.colorPalette, { marginBottom: theme.spacing.none }]}>
           <View style={[
             styles.colorItem,
             { borderRadius: theme.borderRadius.none, backgroundColor: theme.colors.primary }

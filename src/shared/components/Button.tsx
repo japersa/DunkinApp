@@ -149,13 +149,15 @@ export const Button: React.FC<ButtonProps> = ({
       : theme.colors.textPrimary;
   };
 
+  const rowCenterStyle: ViewStyle = { flexDirection: 'row', alignItems: 'center' };
+
   const renderContent = () => {
     if (loading) {
       return (
         <ActivityIndicator
           size="small"
           color={getLoadingColor()}
-          style={{ marginRight: title ? theme.spacing.sm : 0 }}
+          style={{ marginRight: title ? theme.spacing.sm : theme.spacing.none }}
         />
       );
     }
@@ -166,7 +168,7 @@ export const Button: React.FC<ButtonProps> = ({
 
     if (icon && title) {
       return (
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={rowCenterStyle}>
           <View style={getIconStyle()}>{icon}</View>
           <Text style={[getTextStyle(), { marginLeft: theme.spacing.sm }]}>{title}</Text>
         </View>

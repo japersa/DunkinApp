@@ -10,6 +10,7 @@ export interface Theme {
   colors: ColorScheme;
   textStyles: typeof textStyles;
   spacing: {
+    none: number;
     xs: number;
     sm: number;
     md: number;

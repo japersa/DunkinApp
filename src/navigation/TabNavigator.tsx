@@ -6,13 +6,20 @@ import { ROUTES, ROUTE_TITLES } from './routes';
 import { RootStackParamList } from '../types';
 
 import HomeScreen from '../features/home/';
-import DetailScreen from '../features/detail/';
 import { ComponentsShowcase } from '../features/components/ComponentsShowcase';
 
 const Tab = createBottomTabNavigator<RootStackParamList>();
 
+const HomeTabBarIcon = ({ color, size }: { color: string; size: number }) => (
+  <Text style={{ color, fontSize: size }}>🏠</Text>
+);
+
+const ComponentsShowcaseTabBarIcon = ({ color, size }: { color: string; size: number }) => (
+  <Text style={{ color, fontSize: size }}>🎨</Text>
+);
+
 export const TabNavigator: React.FC = () => {
-  const { theme, isDark } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <Tab.Navigator
@@ -36,9 +43,7 @@ export const TabNavigator: React.FC = () => {
         options={{
           title: ROUTE_TITLES[ROUTES.HOME],
           tabBarLabel: 'Inicio',
-          tabBarIcon: ({ color, size }) => (
-            <Text style={{ color, fontSize: size }}>🏠</Text>
-          ),
+          tabBarIcon: HomeTabBarIcon,
         }}
       />
       <Tab.Screen
@@ -47,9 +52,7 @@ export const TabNavigator: React.FC = () => {
         options={{
           title: ROUTE_TITLES[ROUTES.COMPONENTS_SHOWCASE],
           tabBarLabel: 'Componentes',
-          tabBarIcon: ({ color, size }) => (
-            <Text style={{ color, fontSize: size }}>🎨</Text>
-          ),
+          tabBarIcon: ComponentsShowcaseTabBarIcon,
         }}
       />
     </Tab.Navigator>
